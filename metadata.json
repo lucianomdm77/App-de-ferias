@@ -1,0 +1,7 @@
+{
+  "name": "AppFerias - HR Vacation Management",
+  "description": "A comprehensive React-based HR platform for managing employee vacations, featuring AI-powered HR assistance, interactive dashboards, and simplified request workflows.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
