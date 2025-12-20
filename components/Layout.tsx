@@ -1,15 +1,16 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { 
   LayoutDashboard, 
   CalendarDays, 
   History, 
   MessageSquareMore, 
-  Settings,
-  LogOut,
+  Menu,
+  X,
   Palmtree,
-  User
+  User,
+  LogOut
 } from 'lucide-react';
 
 interface LayoutProps {
@@ -18,6 +19,7 @@ interface LayoutProps {
 
 const Layout: React.FC<LayoutProps> = ({ children }) => {
   const location = useLocation();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   const menuItems = [
     { name: 'Dashboard', icon: <LayoutDashboard size={20} />, path: '/' },
@@ -27,8 +29,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   ];
 
   return (
-    <div className="flex h-screen bg-slate-50">
-      {/* Sidebar */}
+    <div className="flex h-screen bg-slate-50 overflow-hidden">
+      {/* Sidebar Desktop */}
       <aside className="w-64 bg-indigo-900 text-white flex flex-col hidden md:flex">
         <div className="p-6 flex items-center gap-3">
           <div className="bg-white/20 p-2 rounded-lg">
@@ -70,21 +72,55 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         </div>
       </aside>
 
+      {/* Mobile Menu Overlay */}
+      {isMobileMenuOpen && (
+        <div className="fixed inset-0 bg-black/50 z-50 md:hidden" onClick={() => setIsMobileMenuOpen(false)}>
+          <aside className="w-64 h-full bg-indigo-900 text-white flex flex-col" onClick={e => e.stopPropagation()}>
+            <div className="p-6 flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <Palmtree size={24} />
+                <span className="font-bold">AppFerias</span>
+              </div>
+              <button onClick={() => setIsMobileMenuOpen(false)}><X size={24}/></button>
+            </div>
+            <nav className="flex-1 px-4 space-y-2">
+              {menuItems.map((item) => (
+                <Link
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`flex items-center gap-3 px-4 py-3 rounded-xl ${
+                    location.pathname === item.path ? 'bg-indigo-700 text-white' : 'text-indigo-200'
+                  }`}
+                >
+                  {item.icon}
+                  <span>{item.name}</span>
+                </Link>
+              ))}
+            </nav>
+          </aside>
+        </div>
+      )}
+
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto flex flex-col">
-        {/* Header Mobile Only */}
-        <header className="md:hidden bg-indigo-900 p-4 flex items-center justify-between text-white">
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Mobile Header */}
+        <header className="md:hidden bg-indigo-900 p-4 flex items-center justify-between text-white shadow-md">
            <div className="flex items-center gap-2">
              <Palmtree size={24} />
              <span className="font-bold">AppFerias</span>
            </div>
-           <button className="p-2"><Settings size={20}/></button>
+           <button onClick={() => setIsMobileMenuOpen(true)} className="p-2 bg-white/10 rounded-lg">
+             <Menu size={20}/>
+           </button>
         </header>
 
-        <div className="p-6 md:p-10 max-w-7xl mx-auto w-full">
-          {children}
-        </div>
-      </main>
+        <main className="flex-1 overflow-y-auto p-4 md:p-8 lg:p-12">
+          <div className="max-w-7xl mx-auto">
+            {children}
+          </div>
+        </main>
+      </div>
     </div>
   );
 };

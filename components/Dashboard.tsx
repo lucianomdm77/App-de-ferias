@@ -1,5 +1,6 @@
 
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { 
   BarChart, 
   Bar, 
@@ -31,6 +32,7 @@ const data = [
 ];
 
 const Dashboard: React.FC = () => {
+  const navigate = useNavigate();
   const currentUser = MOCK_EMPLOYEES.find(e => e.id === CURRENT_USER_ID);
   const myRequests = MOCK_REQUESTS.filter(r => r.employeeId === CURRENT_USER_ID);
 
@@ -57,9 +59,17 @@ const Dashboard: React.FC = () => {
 
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
-      <div>
-        <h1 className="text-3xl font-bold text-slate-800">Bem-vindo, {currentUser?.name}!</h1>
-        <p className="text-slate-500 mt-2">Aqui está um resumo do seu status de férias e agendamentos.</p>
+      <div className="flex justify-between items-start">
+        <div>
+          <h1 className="text-3xl font-bold text-slate-800">Bem-vindo, {currentUser?.name}!</h1>
+          <p className="text-slate-500 mt-2">Aqui está um resumo do seu status de férias e agendamentos.</p>
+        </div>
+        <button 
+          onClick={() => navigate('/request')}
+          className="bg-indigo-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-indigo-700 transition-all shadow-lg shadow-indigo-200 hidden md:block"
+        >
+          Nova Solicitação
+        </button>
       </div>
 
       {/* Stat Cards */}
@@ -113,12 +123,21 @@ const Dashboard: React.FC = () => {
         <div className="bg-white p-8 rounded-2xl border border-slate-100 shadow-sm flex flex-col">
           <div className="flex items-center justify-between mb-6">
             <h2 className="text-xl font-bold text-slate-800">Atividade Recente</h2>
-            <button className="text-indigo-600 hover:text-indigo-700 text-sm font-semibold">Ver todos</button>
+            <button 
+              onClick={() => navigate('/history')}
+              className="text-indigo-600 hover:text-indigo-700 text-sm font-semibold"
+            >
+              Ver todos
+            </button>
           </div>
           
           <div className="space-y-4 flex-1">
             {myRequests.slice(0, 3).map((req) => (
-              <div key={req.id} className="flex items-center gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100">
+              <div 
+                key={req.id} 
+                className="flex items-center gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-100 cursor-pointer"
+                onClick={() => navigate('/history')}
+              >
                 <div className={`w-2 h-10 rounded-full ${
                   req.status === RequestStatus.APPROVED ? 'bg-emerald-500' : 
                   req.status === RequestStatus.PENDING ? 'bg-amber-500' : 'bg-rose-500'
@@ -142,7 +161,10 @@ const Dashboard: React.FC = () => {
           </div>
 
           <div className="mt-6 pt-6 border-t border-slate-50">
-            <button className="w-full bg-indigo-50 text-indigo-700 font-bold py-3 rounded-xl hover:bg-indigo-100 transition-colors">
+            <button 
+              onClick={() => navigate('/request')}
+              className="w-full bg-indigo-50 text-indigo-700 font-bold py-3 rounded-xl hover:bg-indigo-100 transition-colors"
+            >
               Solicitar Novas Férias
             </button>
           </div>
