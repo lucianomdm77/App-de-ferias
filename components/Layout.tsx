@@ -9,15 +9,18 @@ import {
   Menu,
   X,
   Palmtree,
-  User,
+  User as UserIcon,
   LogOut
 } from 'lucide-react';
+import { User } from '../types';
 
 interface LayoutProps {
   children: React.ReactNode;
+  user: User;
+  onLogout: () => void;
 }
 
-const Layout: React.FC<LayoutProps> = ({ children }) => {
+const Layout: React.FC<LayoutProps> = ({ children, user, onLogout }) => {
   const location = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -33,8 +36,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
       {/* Sidebar Desktop */}
       <aside className="w-64 bg-indigo-900 text-white flex flex-col hidden md:flex">
         <div className="p-6 flex items-center gap-3">
-          <div className="bg-white/20 p-2 rounded-lg">
-            <Palmtree className="text-white" size={24} />
+          <div className="bg-white/20 p-2 rounded-lg text-white">
+            <Palmtree size={24} />
           </div>
           <span className="text-xl font-bold tracking-tight">AppFerias</span>
         </div>
@@ -59,13 +62,17 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         <div className="p-4 border-t border-indigo-800">
           <div className="flex items-center gap-3 px-4 py-3">
             <div className="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center">
-              <User size={16} />
+              <UserIcon size={16} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-semibold truncate">Ana Silva</p>
-              <p className="text-xs text-indigo-300 truncate">Engenharia</p>
+              <p className="text-sm font-semibold truncate capitalize">{user.name}</p>
+              <p className="text-xs text-indigo-300 truncate">Colaborador</p>
             </div>
-            <button className="text-indigo-300 hover:text-white">
+            <button 
+              onClick={onLogout}
+              className="text-indigo-300 hover:text-rose-400 transition-colors"
+              title="Sair"
+            >
               <LogOut size={18} />
             </button>
           </div>
@@ -98,6 +105,12 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
                 </Link>
               ))}
             </nav>
+            <div className="p-6 border-t border-indigo-800">
+              <button onClick={onLogout} className="flex items-center gap-3 text-indigo-200 hover:text-white w-full">
+                <LogOut size={20} />
+                <span>Sair da conta</span>
+              </button>
+            </div>
           </aside>
         </div>
       )}
