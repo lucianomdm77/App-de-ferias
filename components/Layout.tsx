@@ -11,7 +11,8 @@ import {
   Palmtree,
   User as UserIcon,
   LogOut,
-  ShieldCheck
+  ShieldCheck,
+  Calendar
 } from 'lucide-react';
 import { User } from '../types';
 
@@ -27,6 +28,7 @@ const Layout: React.FC<LayoutProps> = ({ children, user, onLogout }) => {
 
   const menuItems = user.role === 'HR_ADMIN' ? [
     { name: 'Aprovações', icon: <ShieldCheck size={20} />, path: '/' },
+    { name: 'Agenda RH', icon: <Calendar size={20} />, path: '/calendar' },
     { name: 'Histórico Geral', icon: <History size={20} />, path: '/history' },
     { name: 'Consultoria RH', icon: <MessageSquareMore size={20} />, path: '/assistant' },
   ] : [

@@ -8,6 +8,7 @@ import HistoryTable from './components/HistoryTable';
 import AIChat from './components/AIChat';
 import Auth from './components/Auth';
 import AdminDashboard from './components/AdminDashboard';
+import AdminCalendar from './components/AdminCalendar';
 import { User } from './types';
 
 const App: React.FC = () => {
@@ -58,6 +59,7 @@ const App: React.FC = () => {
                   {user.role === 'HR_ADMIN' ? (
                     <>
                       <Route path="/" element={<AdminDashboard />} />
+                      <Route path="/calendar" element={<AdminCalendar />} />
                       <Route path="/history" element={<HistoryTable />} />
                       <Route path="/assistant" element={<AIChat />} />
                       <Route path="*" element={<Navigate to="/" />} />
