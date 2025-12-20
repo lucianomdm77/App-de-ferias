@@ -7,6 +7,7 @@ import VacationForm from './components/VacationForm';
 import HistoryTable from './components/HistoryTable';
 import AIChat from './components/AIChat';
 import Auth from './components/Auth';
+import AdminDashboard from './components/AdminDashboard';
 import { User } from './types';
 
 const App: React.FC = () => {
@@ -31,7 +32,14 @@ const App: React.FC = () => {
     localStorage.removeItem('appferias_user');
   };
 
-  if (loading) return null;
+  if (loading) return (
+    <div className="h-screen w-screen flex items-center justify-center bg-indigo-900 text-white">
+      <div className="animate-pulse flex flex-col items-center">
+        <div className="w-12 h-12 border-4 border-white/20 border-t-white rounded-full animate-spin mb-4" />
+        <span className="font-bold">Carregando AppFerias...</span>
+      </div>
+    </div>
+  );
 
   return (
     <BrowserRouter>
@@ -47,10 +55,22 @@ const App: React.FC = () => {
             user ? (
               <Layout user={user} onLogout={handleLogout}>
                 <Routes>
-                  <Route path="/" element={<Dashboard />} />
-                  <Route path="/request" element={<VacationForm />} />
-                  <Route path="/history" element={<HistoryTable />} />
-                  <Route path="/assistant" element={<AIChat />} />
+                  {user.role === 'HR_ADMIN' ? (
+                    <>
+                      <Route path="/" element={<AdminDashboard />} />
+                      <Route path="/history" element={<HistoryTable />} />
+                      <Route path="/assistant" element={<AIChat />} />
+                      <Route path="*" element={<Navigate to="/" />} />
+                    </>
+                  ) : (
+                    <>
+                      <Route path="/" element={<Dashboard />} />
+                      <Route path="/request" element={<VacationForm />} />
+                      <Route path="/history" element={<HistoryTable />} />
+                      <Route path="/assistant" element={<AIChat />} />
+                      <Route path="*" element={<Navigate to="/" />} />
+                    </>
+                  )}
                 </Routes>
               </Layout>
             ) : (
