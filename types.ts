@@ -6,14 +6,11 @@ export enum RequestStatus {
   CANCELLED = 'CANCELLED'
 }
 
-export interface Employee {
-  id: string;
-  name: string;
-  role: string;
-  department: string;
-  hireDate: string;
-  vacationBalance: number;
-  avatar?: string;
+export enum LeaveType {
+  VACATION = 'VACATION',
+  MEDICAL = 'MEDICAL',
+  UNPAID = 'UNPAID',
+  MATERNITY_PATERNITY = 'MATERNITY_PATERNITY'
 }
 
 export interface VacationRequest {
@@ -23,8 +20,10 @@ export interface VacationRequest {
   startDate: string;
   endDate: string;
   status: RequestStatus;
+  type: LeaveType;
   days: number;
   reason: string;
+  adminComment?: string;
   createdAt: string;
 }
 
@@ -33,4 +32,8 @@ export interface User {
   name: string;
   email: string;
   role: 'EMPLOYEE' | 'HR_ADMIN';
+  department?: string;
+  position?: string;
+  hireDate?: string;
+  vacationBalance: number; // Saldo em dias
 }

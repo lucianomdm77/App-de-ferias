@@ -1,35 +1,40 @@
 
-import { Employee, VacationRequest, RequestStatus } from './types';
+// Fix: Updated import to use User instead of Employee and added LeaveType
+import { User, VacationRequest, RequestStatus, LeaveType } from './types';
 
 export const CURRENT_USER_ID = 'emp-001';
 
-export const MOCK_EMPLOYEES: Employee[] = [
+// Fix: Changed type to User[] and updated objects to match User interface (added email, moved role to position, updated role)
+export const MOCK_EMPLOYEES: User[] = [
   {
     id: 'emp-001',
     name: 'Ana Silva',
-    role: 'Desenvolvedora Senior',
+    email: 'ana.silva@appferias.com.br',
+    role: 'EMPLOYEE',
+    position: 'Desenvolvedora Senior',
     department: 'Engenharia',
     hireDate: '2022-03-15',
-    vacationBalance: 12,
-    avatar: 'https://picsum.photos/seed/ana/100/100'
+    vacationBalance: 12
   },
   {
     id: 'emp-002',
     name: 'Bruno Souza',
-    role: 'Analista de RH',
+    email: 'bruno.souza@appferias.com.br',
+    role: 'EMPLOYEE',
+    position: 'Analista de RH',
     department: 'Recursos Humanos',
     hireDate: '2021-06-10',
-    vacationBalance: 30,
-    avatar: 'https://picsum.photos/seed/bruno/100/100'
+    vacationBalance: 30
   },
   {
     id: 'emp-003',
     name: 'Carla Dias',
-    role: 'Gerente de Produto',
+    email: 'carla.dias@appferias.com.br',
+    role: 'HR_ADMIN',
+    position: 'Gerente de Produto',
     department: 'Produto',
     hireDate: '2020-01-20',
-    vacationBalance: 18,
-    avatar: 'https://picsum.photos/seed/carla/100/100'
+    vacationBalance: 18
   }
 ];
 
@@ -41,6 +46,8 @@ export const MOCK_REQUESTS: VacationRequest[] = [
     startDate: '2024-05-10',
     endDate: '2024-05-25',
     status: RequestStatus.APPROVED,
+    // Fix: Added missing 'type' property as required by VacationRequest interface
+    type: LeaveType.VACATION,
     days: 15,
     reason: 'Viagem de descanso anual',
     createdAt: '2024-01-10'
@@ -52,6 +59,8 @@ export const MOCK_REQUESTS: VacationRequest[] = [
     startDate: '2024-07-01',
     endDate: '2024-07-31',
     status: RequestStatus.PENDING,
+    // Fix: Added missing 'type' property as required by VacationRequest interface
+    type: LeaveType.VACATION,
     days: 30,
     reason: 'Casamento e Lua de Mel',
     createdAt: '2024-03-05'
