@@ -14,7 +14,10 @@ Responda sempre em Português do Brasil.
 `;
 
 export const getHRAdvice = async (prompt: string): Promise<string> => {
-  const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
+  // Garantimos que a instância seja criada com a chave atualizada do ambiente
+  const apiKey = process.env.API_KEY || '';
+  const ai = new GoogleGenAI({ apiKey });
+  
   try {
     const response = await ai.models.generateContent({
       model: "gemini-3-flash-preview",
@@ -26,6 +29,6 @@ export const getHRAdvice = async (prompt: string): Promise<string> => {
     return response.text || "Desculpe, não consegui processar sua dúvida no momento.";
   } catch (error) {
     console.error("Gemini API Error:", error);
-    return "Ocorreu um erro ao consultar o assistente de IA.";
+    return "Ocorreu um erro ao consultar o assistente de IA. Verifique se a API_KEY foi configurada corretamente nas variáveis de ambiente.";
   }
 };
